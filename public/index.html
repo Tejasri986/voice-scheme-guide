@@ -29,6 +29,7 @@
       </div>
 
       <div class="hero">
+        <p id="greeting" class="greeting" aria-hidden="true"></p>
         <h1 id="appTitle">Voice Scheme Guide</h1>
         <p id="appSubtitle" class="lead">Tell us about yourself. We will find government schemes that can help you.</p>
         <p id="problemText" class="problem"></p>
@@ -51,6 +52,7 @@
       <label class="sr-only" for="queryInput">Your question</label>
       <input id="queryInput" class="input" type="text" inputmode="text" placeholder="Example: I am a farmer" maxlength="200">
       <button id="searchBtn" class="btn btn-primary" type="submit">Find schemes</button>
+      <button id="clearBtn" class="btn btn-clear" type="button">Clear</button>
     </form>
 
     <div id="message" class="message" role="status" aria-live="polite" hidden></div>
@@ -58,6 +60,14 @@
     <section class="examples">
       <p id="examplesTitle" class="examples-title">Or tap what fits you</p>
       <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section class="how" aria-label="How it works">
+      <p class="how-step"><span class="how-icon" aria-hidden="true">🎙️</span><span id="how1">Speak or tap</span></p>
+      <span class="how-arrow" aria-hidden="true">›</span>
+      <p class="how-step"><span class="how-icon" aria-hidden="true">🔎</span><span id="how2">We find schemes</span></p>
+      <span class="how-arrow" aria-hidden="true">›</span>
+      <p class="how-step"><span class="how-icon" aria-hidden="true">🔊</span><span id="how3">Listen and apply</span></p>
     </section>
 
     <section aria-live="polite" class="out">
