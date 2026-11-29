@@ -35,7 +35,7 @@
       stop: 'Stop',
       listenAll: 'Listen to all',
       noVoiceInput: 'Voice input does not work in this browser. Please type, or open this page in Chrome.',
-      noVoiceOutput: 'This device has no voice for this language. You can still read the text.',
+      noVoiceOutput: 'This device has no voice for this language, so it cannot read aloud. You can read the text, try on an Android phone, or install this language voice in your device settings.',
       micDenied: 'Microphone is blocked. Allow the microphone in your browser, or type instead.',
       heard: 'We could not hear you. Please try again.',
       voiceFailed: 'Voice input is not working right now. Please type your question or tap one of the pictures below.',
@@ -69,7 +69,7 @@
       stop: 'ఆపండి',
       listenAll: 'అన్నీ వినండి',
       noVoiceInput: 'ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ పనిచేయదు. దయచేసి టైప్ చేయండి, లేదా ఈ పేజీని Chrome లో తెరవండి.',
-      noVoiceOutput: 'ఈ పరికరంలో ఈ భాషకు వాయిస్ లేదు. మీరు టెక్స్ట్ చదవవచ్చు.',
+      noVoiceOutput: 'ఈ పరికరంలో ఈ భాషకు వాయిస్ లేదు, కాబట్టి చదివి వినిపించలేము. మీరు టెక్స్ట్ చదవవచ్చు, Android ఫోన్‌లో ప్రయత్నించవచ్చు, లేదా పరికరం సెట్టింగ్స్‌లో ఈ భాష వాయిస్‌ను ఇన్‌స్టాల్ చేయవచ్చు.',
       micDenied: 'మైక్రోఫోన్ బ్లాక్ అయింది. బ్రౌజర్‌లో మైక్రోఫోన్ అనుమతించండి, లేదా టైప్ చేయండి.',
       heard: 'మీ మాట వినిపించలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.',
       voiceFailed: 'వాయిస్ ఇన్‌పుట్ ఇప్పుడు పనిచేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి లేదా కింద ఉన్న బొమ్మలలో ఒకదాన్ని నొక్కండి.',
@@ -103,7 +103,7 @@
       stop: 'रोकें',
       listenAll: 'सब सुनें',
       noVoiceInput: 'इस ब्राउज़र में आवाज़ से इनपुट नहीं चलता। कृपया टाइप करें, या यह पेज Chrome में खोलें।',
-      noVoiceOutput: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है। आप लिखा हुआ पढ़ सकते हैं।',
+      noVoiceOutput: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है, इसलिए पढ़कर नहीं सुना सकते। आप लिखा हुआ पढ़ सकते हैं, Android फ़ोन पर आज़माएँ, या डिवाइस सेटिंग में इस भाषा की आवाज़ इंस्टॉल करें।',
       micDenied: 'माइक्रोफ़ोन बंद है। ब्राउज़र में माइक्रोफ़ोन की अनुमति दें, या टाइप करें।',
       heard: 'आपकी आवाज़ सुनाई नहीं दी। कृपया फिर से कोशिश करें।',
       voiceFailed: 'आवाज़ से इनपुट अभी काम नहीं कर रहा। कृपया अपना सवाल टाइप करें या नीचे दिए चित्रों में से एक दबाएँ।',
@@ -218,8 +218,11 @@
     }
     stopSpeaking();
     var code = LANGS[state.lang].speech;
+    if (!state.voices.length) loadVoices();
     var voice = voiceFor(code);
-    if (!voice && state.lang !== 'en') showMessage(t('noVoiceOutput'));
+    // Without a matching voice the browser would skip the Telugu or Hindi words and only read the numbers.
+    // So we do not speak at all and show a clear message instead.
+    if (!voice && state.lang !== 'en') { showMessage(t('noVoiceOutput')); return; }
     state.speakingId = id;
     speechQueue = splitForSpeech(text);
     refreshListenButtons();
