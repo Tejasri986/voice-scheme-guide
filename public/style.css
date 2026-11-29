@@ -180,3 +180,18 @@ h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 0.6rem; font-weight: 800; 
 @media (prefers-reduced-motion: reduce) {
   .mic.is-listening .wave i { animation: none; height: 30px; }
 }
+/* Make tiles and icons fit on small screens */
+.tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile-label { overflow-wrap: anywhere; hyphens: auto; }
+
+@media (max-width: 560px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .tile { min-height: 92px; padding: 0.5rem 0.25rem; }
+  .tile-icon { font-size: 1.8rem; }
+  .tile-label { font-size: 0.9rem; }
+  .how { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 360px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
