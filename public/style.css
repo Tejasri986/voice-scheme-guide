@@ -14,7 +14,7 @@
   --india-green: #138808;
   --focus: #1a56db;
   --radius: 16px;
-  --font: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", system-ui, -apple-system, Roboto, Arial, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -180,18 +180,160 @@ h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 0.6rem; font-weight: 800; 
 @media (prefers-reduced-motion: reduce) {
   .mic.is-listening .wave i { animation: none; height: 30px; }
 }
-/* Make tiles and icons fit on small screens */
-.tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tile-label { overflow-wrap: anywhere; hyphens: auto; }
 
+/* =====================================================================
+   Motion and finishing touches
+   ===================================================================== */
+
+/* Header: soft glow and a wave edge that flows into the page */
+.band {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(246, 162, 30, 0.22), transparent 42%),
+    radial-gradient(circle at 8% 90%, rgba(19, 136, 8, 0.28), transparent 45%),
+    var(--deep);
+}
+.band::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f1f5f2' d='M0 30 C240 70 480 -10 720 30 C960 70 1200 -10 1440 30 L1440 60 L0 60 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Greeting that cycles Telugu, Hindi and English */
+.greeting {
+  margin: 0 0 0.3rem; min-height: 2.2rem; font-size: 1.5rem; font-weight: 700;
+  color: var(--saffron); letter-spacing: 0.02em;
+}
+.greeting.swap { animation: greet 2.6s ease-in-out both; }
+@keyframes greet {
+  0% { opacity: 0; transform: translateY(8px); }
+  14% { opacity: 1; transform: translateY(0); }
+  82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* One page-load moment: the header text settles in, then the mic arrives */
+.hero h1, .hero .lead, .hero .problem { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero h1 { animation-delay: 0.05s; }
+.hero .lead { animation-delay: 0.18s; }
+.hero .problem { animation-delay: 0.3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.mic-wrap { animation: pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.45s both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Mic invites a tap: rings spread out while it is idle */
+.mic { position: relative; transition: transform 0.15s ease; }
+.mic:active { transform: scale(0.96); }
+.mic::before, .mic::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  border: 3px solid var(--saffron); opacity: 0; animation: ring 2.8s ease-out infinite;
+}
+.mic::after { animation-delay: 1.4s; }
+@keyframes ring { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.55); opacity: 0; } }
+.mic.is-listening::before, .mic.is-listening::after, .mic:disabled::before, .mic:disabled::after { animation: none; opacity: 0; }
+
+/* Tiles respond to touch */
+.tile { transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(10, 59, 50, 0.14); }
+.tile:active { transform: scale(0.95); }
+.tile-icon { transition: transform 0.2s ease; }
+.tile:hover .tile-icon { transform: scale(1.18) rotate(-4deg); }
+
+/* How it works strip */
+.how {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem 0.9rem;
+  margin: 1.75rem 0 0; padding: 0.9rem 1rem; background: var(--mist); border-radius: var(--radius);
+}
+.how-step { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 700; font-size: 1rem; }
+.how-icon { font-size: 1.4rem; }
+.how-arrow { font-size: 1.8rem; color: var(--deep-2); line-height: 1; }
+
+/* Answers arrive one after another when a search is run */
+.card { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; transition: box-shadow 0.2s ease; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.24s; }
+.card:hover { box-shadow: 0 10px 24px rgba(10, 59, 50, 0.14); }
+
+/* Sound bars show which answer is being read aloud */
+.eq { display: none; margin-left: auto; align-items: flex-end; gap: 3px; height: 28px; flex: none; }
+.eq i { display: block; width: 5px; height: 8px; border-radius: 3px; background: var(--saffron); }
+.card.is-speaking { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(246, 162, 30, 0.35); }
+.card.is-speaking .eq { display: flex; }
+.card.is-speaking .eq i { animation: bar 0.8s ease-in-out infinite; }
+.card.is-speaking .eq i:nth-child(2) { animation-delay: 0.15s; }
+.card.is-speaking .eq i:nth-child(3) { animation-delay: 0.3s; }
+.card.is-speaking .eq i:nth-child(4) { animation-delay: 0.45s; }
+
+.btn { transition: transform 0.15s ease, background 0.15s ease; }
+.btn:active { transform: scale(0.97); }
+
+@media (max-width: 560px) {
+  .greeting { font-size: 1.3rem; }
+  .how-arrow { display: none; }
+}
+
+/* Respect people who turn animation off */
+@media (prefers-reduced-motion: reduce) {
+  .greeting.swap, .hero h1, .hero .lead, .hero .problem, .mic-wrap, .card { animation: none; }
+  .mic::before, .mic::after { animation: none; opacity: 0; }
+  .card.is-speaking .eq i { animation: none; height: 18px; }
+  .tile:hover, .tile:hover .tile-icon { transform: none; }
+}
+
+/* =====================================================================
+   Clear button, extra animation, small-screen fixes
+   ===================================================================== */
+.btn-clear { background: #fff; color: var(--deep); border-color: var(--deep); }
+.btn-clear:hover { background: var(--mist); }
+
+/* Soft floating glow in the header */
+.band-inner { position: relative; z-index: 1; }
+.band::before {
+  content: ""; position: absolute; width: 260px; height: 260px; right: -60px; top: 30px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 162, 30, 0.28), transparent 70%);
+  animation: floatGlow 9s ease-in-out infinite; pointer-events: none;
+}
+@keyframes floatGlow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-40px, 26px); } }
+
+/* Buttons: light sweep on hover */
+.btn-primary, .btn-clear { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); transition: left 0.6s ease;
+}
+.btn-primary:hover::after { left: 130%; }
+.input { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.input:focus { outline: none; border-color: var(--deep-2); box-shadow: 0 0 0 4px rgba(15, 82, 69, 0.18); }
+
+/* Tiles pop in one by one */
+.tile { animation: tilePop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes tilePop { from { opacity: 0; transform: translateY(14px) scale(0.85); } to { opacity: 1; transform: none; } }
+
+/* How it works steps appear in order */
+.how-step { animation: rise 0.5s ease both; }
+.how-step:nth-of-type(2) { animation-delay: 0.15s; }
+.how-step:nth-of-type(3) { animation-delay: 0.3s; }
+
+/* Messages slide in, results heading fades in, speaking icon bounces */
+.message { animation: slideIn 0.35s ease both; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.results-head { animation: rise 0.45s ease both; }
+.card.is-speaking .card-icon { animation: beat 0.9s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* Small screens: tiles shrink to fit, buttons full width */
+.tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 560px) {
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
   .tile { min-height: 92px; padding: 0.5rem 0.25rem; }
   .tile-icon { font-size: 1.8rem; }
   .tile-label { font-size: 0.9rem; }
   .how { flex-direction: column; align-items: flex-start; }
+  .btn-clear { width: 100%; }
 }
+@media (max-width: 360px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-@media (max-width: 360px) {
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (prefers-reduced-motion: reduce) {
+  .band::before, .tile, .how-step, .message, .results-head, .card.is-speaking .card-icon { animation: none; }
+  .btn-primary::after { display: none; }
 }
