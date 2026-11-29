@@ -18,6 +18,7 @@
       micStop: 'Listening… tap to stop',
       placeholder: 'Example: I am a farmer',
       search: 'Find schemes',
+      clear: 'Clear',
       examples: 'Or tap what fits you',
       problem: 'Many people miss out on government help because forms and websites are hard to read. Speak in your own language and get clear steps you can follow.',
       share: 'Share on WhatsApp',
@@ -51,6 +52,7 @@
       micStop: 'వింటున్నాం… ఆపడానికి నొక్కండి',
       placeholder: 'ఉదాహరణ: నేను రైతును',
       search: 'పథకాలు వెతకండి',
+      clear: 'తొలగించు',
       examples: 'లేదా మీకు సరిపోయేది నొక్కండి',
       problem: 'ఫారాలు, వెబ్‌సైట్లు అర్థం చేసుకోవడం కష్టం కావడంతో చాలా మంది ప్రభుత్వ సహాయాన్ని పొందలేకపోతున్నారు. మీ భాషలో మాట్లాడండి, సులభమైన దశలు తెలుసుకోండి.',
       share: 'వాట్సాప్‌లో షేర్ చేయండి',
@@ -84,6 +86,7 @@
       micStop: 'सुन रहे हैं… रोकने के लिए दबाएँ',
       placeholder: 'उदाहरण: मैं किसान हूँ',
       search: 'योजनाएँ खोजें',
+      clear: 'साफ़ करें',
       examples: 'या अपने लिए सही विकल्प दबाएँ',
       problem: 'फॉर्म और वेबसाइट समझना मुश्किल होने से कई लोग सरकारी मदद से वंचित रह जाते हैं। अपनी भाषा में बोलिए और आसान कदम जानिए।',
       share: 'व्हाट्सऐप पर शेयर करें',
@@ -347,9 +350,10 @@
   function renderCategories() {
     var wrap = $('tiles');
     wrap.textContent = '';
-    CATS.forEach(function (cat) {
+    CATS.forEach(function (cat, i) {
       var tile = el('button', 'tile');
       tile.type = 'button';
+      tile.style.animationDelay = (i * 0.05) + 's';
       tile.setAttribute('lang', state.lang);
       tile.appendChild(el('span', 'tile-icon', cat.icon));
       tile.appendChild(el('span', 'tile-label', pick(cat.label)));
@@ -469,6 +473,7 @@
     $('appSubtitle').textContent = t('subtitle');
     $('queryInput').placeholder = t('placeholder');
     $('searchBtn').textContent = t('search');
+    $('clearBtn').textContent = t('clear');
     $('examplesTitle').textContent = t('examples');
     $('problemText').textContent = t('problem');
     $('how1').textContent = t('how1');
@@ -504,6 +509,20 @@
         speak(t('none'), 'none');
       }
     }
+  }
+
+  // Clear button: empties the box and results, stops voice and listening
+  function clearAll() {
+    stopSpeaking();
+    if (state.listening && state.recognition) state.recognition.abort();
+    state.listening = false;
+    refreshMic();
+    showMessage('');
+    state.query = '';
+    state.results = [];
+    $('queryInput').value = '';
+    renderResults();
+    $('queryInput').focus();
   }
 
   function setLanguage(code) {
@@ -576,6 +595,7 @@
       event.preventDefault();
       runSearch($('queryInput').value);
     });
+    $('clearBtn').addEventListener('click', clearAll);
     $('listenAllBtn').addEventListener('click', function () {
       if (state.speakingId === 'all') { stopSpeaking(); return; }
       var text = state.results.map(schemeToSpeech).join(' ');
