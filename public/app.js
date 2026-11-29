@@ -22,6 +22,7 @@
       problem: 'Many people miss out on government help because forms and websites are hard to read. Speak in your own language and get clear steps you can follow.',
       share: 'Share on WhatsApp',
       shareFoot: 'Found with Voice Scheme Guide',
+      how1: 'Speak or tap', how2: 'We find schemes', how3: 'Listen and apply',
       youSaid: 'You asked:',
       found: 'Schemes that may help you',
       none: 'We could not find a match. Try other words, like farmer, student, house, loan, pension or hospital.',
@@ -36,6 +37,10 @@
       noVoiceOutput: 'This device has no voice for this language. You can still read the text.',
       micDenied: 'Microphone is blocked. Allow the microphone in your browser, or type instead.',
       heard: 'We could not hear you. Please try again.',
+      voiceFailed: 'Voice input is not working right now. Please type your question or tap one of the pictures below.',
+      noMic: 'No microphone was found. Please check your microphone, or type instead.',
+      spokenOne: 'We found one scheme for you.',
+      spokenMany: 'We found {n} schemes for you. Here is the first one. To hear the others, tap Listen on their cards.',
       disclaimer: 'This is general information. Rules and amounts change, so please confirm at the official website or your local government office before applying.',
       textSize: 'Text size'
     },
@@ -50,6 +55,7 @@
       problem: 'ఫారాలు, వెబ్‌సైట్లు అర్థం చేసుకోవడం కష్టం కావడంతో చాలా మంది ప్రభుత్వ సహాయాన్ని పొందలేకపోతున్నారు. మీ భాషలో మాట్లాడండి, సులభమైన దశలు తెలుసుకోండి.',
       share: 'వాట్సాప్‌లో షేర్ చేయండి',
       shareFoot: 'వాయిస్ స్కీమ్ గైడ్ ద్వారా',
+      how1: 'మాట్లాడండి లేదా నొక్కండి', how2: 'మేము పథకాలు వెతుకుతాం', how3: 'వినండి, దరఖాస్తు చేయండి',
       youSaid: 'మీరు అడిగింది:',
       found: 'మీకు సహాయపడే పథకాలు',
       none: 'సరిపోయే పథకం దొరకలేదు. రైతు, విద్యార్థి, ఇల్లు, రుణం, పెన్షన్, ఆసుపత్రి వంటి ఇతర పదాలు ప్రయత్నించండి.',
@@ -64,6 +70,10 @@
       noVoiceOutput: 'ఈ పరికరంలో ఈ భాషకు వాయిస్ లేదు. మీరు టెక్స్ట్ చదవవచ్చు.',
       micDenied: 'మైక్రోఫోన్ బ్లాక్ అయింది. బ్రౌజర్‌లో మైక్రోఫోన్ అనుమతించండి, లేదా టైప్ చేయండి.',
       heard: 'మీ మాట వినిపించలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.',
+      voiceFailed: 'వాయిస్ ఇన్‌పుట్ ఇప్పుడు పనిచేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి లేదా కింద ఉన్న బొమ్మలలో ఒకదాన్ని నొక్కండి.',
+      noMic: 'మైక్రోఫోన్ కనబడలేదు. దయచేసి మైక్రోఫోన్‌ను తనిఖీ చేయండి, లేదా టైప్ చేయండి.',
+      spokenOne: 'మీ కోసం ఒక పథకం దొరికింది.',
+      spokenMany: 'మీ కోసం {n} పథకాలు దొరికాయి. మొదటిది ఇక్కడ ఉంది. మిగతావి వినడానికి, ఆయా కార్డులో వినండి నొక్కండి.',
       disclaimer: 'ఇది సాధారణ సమాచారం మాత్రమే. నిబంధనలు మరియు మొత్తాలు మారుతూ ఉంటాయి, కాబట్టి దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్ లేదా స్థానిక ప్రభుత్వ కార్యాలయంలో నిర్ధారించుకోండి.',
       textSize: 'అక్షరాల పరిమాణం'
     },
@@ -78,6 +88,7 @@
       problem: 'फॉर्म और वेबसाइट समझना मुश्किल होने से कई लोग सरकारी मदद से वंचित रह जाते हैं। अपनी भाषा में बोलिए और आसान कदम जानिए।',
       share: 'व्हाट्सऐप पर शेयर करें',
       shareFoot: 'वॉइस स्कीम गाइड से',
+      how1: 'बोलें या दबाएँ', how2: 'हम योजनाएँ खोजते हैं', how3: 'सुनें और आवेदन करें',
       youSaid: 'आपने पूछा:',
       found: 'आपके काम की योजनाएँ',
       none: 'कोई योजना नहीं मिली। किसान, विद्यार्थी, घर, लोन, पेंशन या अस्पताल जैसे दूसरे शब्द आज़माएँ।',
@@ -92,6 +103,10 @@
       noVoiceOutput: 'इस डिवाइस में इस भाषा की आवाज़ नहीं है। आप लिखा हुआ पढ़ सकते हैं।',
       micDenied: 'माइक्रोफ़ोन बंद है। ब्राउज़र में माइक्रोफ़ोन की अनुमति दें, या टाइप करें।',
       heard: 'आपकी आवाज़ सुनाई नहीं दी। कृपया फिर से कोशिश करें।',
+      voiceFailed: 'आवाज़ से इनपुट अभी काम नहीं कर रहा। कृपया अपना सवाल टाइप करें या नीचे दिए चित्रों में से एक दबाएँ।',
+      noMic: 'माइक्रोफ़ोन नहीं मिला। कृपया माइक्रोफ़ोन जाँचें, या टाइप करें।',
+      spokenOne: 'आपके लिए एक योजना मिली है।',
+      spokenMany: 'आपके लिए {n} योजनाएँ मिली हैं। यह पहली है। बाकी सुनने के लिए उनके कार्ड पर सुनें दबाएँ।',
       disclaimer: 'यह सामान्य जानकारी है। नियम और राशि बदलते रहते हैं, इसलिए आवेदन से पहले आधिकारिक वेबसाइट या स्थानीय सरकारी कार्यालय में पुष्टि करें।',
       textSize: 'अक्षर का आकार'
     }
@@ -251,13 +266,18 @@
     rec.onresult = function (event) {
       var transcript = event.results[0][0].transcript;
       $('queryInput').value = transcript;
-      runSearch(transcript);
+      runSearch(transcript, true);
     };
     rec.onerror = function (event) {
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
         showMessage(t('micDenied'));
       } else if (event.error === 'no-speech') {
         showMessage(t('heard'));
+      } else if (event.error === 'audio-capture') {
+        showMessage(t('noMic'));
+      } else if (event.error !== 'aborted') {
+        // network, language-not-supported and anything else (common in Edge)
+        showMessage(t('voiceFailed'));
       }
     };
     rec.onend = function () {
@@ -294,6 +314,10 @@
 
   /* ---------- Rendering ---------- */
   function refreshListenButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll('.card[data-scheme-id]'), function (card) {
+      var id = card.getAttribute('data-scheme-id');
+      card.classList.toggle('is-speaking', state.speakingId === id || state.speakingId === 'all');
+    });
     var buttons = document.querySelectorAll('[data-listen-id]');
     Array.prototype.forEach.call(buttons, function (btn) {
       var active = btn.getAttribute('data-listen-id') === state.speakingId;
@@ -362,10 +386,15 @@
   function renderCard(scheme) {
     var card = el('article', 'card');
     card.setAttribute('lang', state.lang);
+    card.setAttribute('data-scheme-id', scheme.id);
 
     var head = el('div', 'card-head');
     head.appendChild(el('span', 'card-icon', scheme.icon));
     head.appendChild(el('h3', 'card-title', pick(scheme.name)));
+    var eq = el('span', 'eq');
+    eq.setAttribute('aria-hidden', 'true');
+    for (var b = 0; b < 4; b++) eq.appendChild(document.createElement('i'));
+    head.appendChild(eq);
     card.appendChild(head);
 
     var listen = el('button', 'btn btn-listen');
@@ -441,6 +470,9 @@
     $('searchBtn').textContent = t('search');
     $('examplesTitle').textContent = t('examples');
     $('problemText').textContent = t('problem');
+    $('how1').textContent = t('how1');
+    $('how2').textContent = t('how2');
+    $('how3').textContent = t('how3');
     $('disclaimer').textContent = t('disclaimer');
     $('sizeLabel').textContent = t('textSize');
     document.title = t('title');
@@ -451,7 +483,9 @@
   }
 
   /* ---------- Actions ---------- */
-  function runSearch(text) {
+  // byVoice = true only when the search came from the microphone.
+  // Then the answer is read aloud automatically. Typed searches and tile taps stay silent.
+  function runSearch(text, byVoice) {
     var query = String(text || '').trim();
     stopSpeaking();
     showMessage('');
@@ -459,6 +493,16 @@
     state.results = findSchemes(query);
     renderResults();
     if (query) $('resultsHead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (byVoice && query) {
+      if (state.results.length) {
+        var count = state.results.length;
+        var intro = count === 1 ? t('spokenOne') : t('spokenMany').replace('{n}', count);
+        var first = state.results[0];
+        speak(intro + ' ' + schemeToSpeech(first), first.id);
+      } else {
+        speak(t('none'), 'none');
+      }
+    }
   }
 
   function setLanguage(code) {
@@ -489,6 +533,29 @@
     });
   }
 
+  /* ---------- Greeting that cycles through the three languages ---------- */
+  function startGreeting() {
+    var node = $('greeting');
+    if (!node) return;
+    var words = [
+      { text: 'నమస్తే', lang: 'te' },
+      { text: 'नमस्ते', lang: 'hi' },
+      { text: 'Namaste', lang: 'en' }
+    ];
+    var index = 0;
+    function show() {
+      node.textContent = words[index].text;
+      node.setAttribute('lang', words[index].lang);
+      node.classList.remove('swap');
+      void node.offsetWidth; // restart the CSS animation
+      node.classList.add('swap');
+      index = (index + 1) % words.length;
+    }
+    show();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) window.setInterval(show, 2600);
+  }
+
   /* ---------- Start ---------- */
   function init() {
     loadVoices();
@@ -517,6 +584,7 @@
     $('listenAllBtn').setAttribute('data-all', '1');
 
     setupRecognition();
+    startGreeting();
 
     var savedLang = safeStore('vsg-lang');
     var savedSize = Number(safeStore('vsg-size'));
