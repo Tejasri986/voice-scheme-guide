@@ -124,7 +124,8 @@
   };
 
   /* ---------- Small helpers ---------- */
-  function $(id) { return document.getElementById(id); }
+  // Never crash if an element is missing from index.html (returns a harmless stand-in)
+  function $(id) { return document.getElementById(id) || document.createElement('div'); }
   function t(key) { return UI[state.lang][key]; }
   function pick(obj) { return obj[state.lang] || obj.en; }
 
