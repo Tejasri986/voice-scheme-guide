@@ -40,6 +40,7 @@
       heard: 'We could not hear you. Please try again.',
       voiceFailed: 'Voice input is not working right now. Please type your question or tap one of the pictures below.',
       noMic: 'No microphone was found. Please check your microphone, or type instead.',
+      voiceBlocked: 'Sound could not start. Tap Listen to hear the answer, and check that your phone volume is on.',
       spokenOne: 'We found one scheme for you.',
       spokenMany: 'We found {n} schemes for you. Here is the first one. To hear the others, tap Listen on their cards.',
       disclaimer: 'This is general information. Rules and amounts change, so please confirm at the official website or your local government office before applying.',
@@ -74,6 +75,7 @@
       heard: 'మీ మాట వినిపించలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.',
       voiceFailed: 'వాయిస్ ఇన్‌పుట్ ఇప్పుడు పనిచేయడం లేదు. దయచేసి మీ ప్రశ్నను టైప్ చేయండి లేదా కింద ఉన్న బొమ్మలలో ఒకదాన్ని నొక్కండి.',
       noMic: 'మైక్రోఫోన్ కనబడలేదు. దయచేసి మైక్రోఫోన్‌ను తనిఖీ చేయండి, లేదా టైప్ చేయండి.',
+      voiceBlocked: 'ధ్వని ప్రారంభం కాలేదు. సమాధానం వినడానికి వినండి నొక్కండి, మరియు మీ ఫోన్ వాల్యూమ్ ఆన్‌లో ఉందో చూడండి.',
       spokenOne: 'మీ కోసం ఒక పథకం దొరికింది.',
       spokenMany: 'మీ కోసం {n} పథకాలు దొరికాయి. మొదటిది ఇక్కడ ఉంది. మిగతావి వినడానికి, ఆయా కార్డులో వినండి నొక్కండి.',
       disclaimer: 'ఇది సాధారణ సమాచారం మాత్రమే. నిబంధనలు మరియు మొత్తాలు మారుతూ ఉంటాయి, కాబట్టి దరఖాస్తు చేసే ముందు అధికారిక వెబ్‌సైట్ లేదా స్థానిక ప్రభుత్వ కార్యాలయంలో నిర్ధారించుకోండి.',
@@ -108,6 +110,7 @@
       heard: 'आपकी आवाज़ सुनाई नहीं दी। कृपया फिर से कोशिश करें।',
       voiceFailed: 'आवाज़ से इनपुट अभी काम नहीं कर रहा। कृपया अपना सवाल टाइप करें या नीचे दिए चित्रों में से एक दबाएँ।',
       noMic: 'माइक्रोफ़ोन नहीं मिला। कृपया माइक्रोफ़ोन जाँचें, या टाइप करें।',
+      voiceBlocked: 'आवाज़ शुरू नहीं हो सकी। जवाब सुनने के लिए सुनें दबाएँ, और जाँचें कि फ़ोन की आवाज़ चालू है।',
       spokenOne: 'आपके लिए एक योजना मिली है।',
       spokenMany: 'आपके लिए {n} योजनाएँ मिली हैं। यह पहली है। बाकी सुनने के लिए उनके कार्ड पर सुनें दबाएँ।',
       disclaimer: 'यह सामान्य जानकारी है। नियम और राशि बदलते रहते हैं, इसलिए आवेदन से पहले आधिकारिक वेबसाइट या स्थानीय सरकारी कार्यालय में पुष्टि करें।',
@@ -222,11 +225,18 @@
     var voice = voiceFor(code);
     // Without a matching voice the browser would skip the Telugu or Hindi words and only read the numbers.
     // So we do not speak at all and show a clear message instead.
-    if (!voice && state.lang !== 'en') { showMessage(t('noVoiceOutput')); return; }
+    // On some Android phones the voice list is empty but speaking by language code still works,
+    // so we only stop when the list is loaded and truly has no match.
+    if (!voice && state.lang !== 'en' && state.voices.length) { showMessage(t('noVoiceOutput')); return; }
     state.speakingId = id;
     speechQueue = splitForSpeech(text);
     refreshListenButtons();
-    speakNext(code, voice, id);
+    // Android Chrome can drop speech that starts right after cancel(), so wait a moment first
+    window.setTimeout(function () {
+      if (state.speakingId !== id) return;
+      try { window.speechSynthesis.resume(); } catch (e) { /* ignore */ }
+      speakNext(code, voice, id);
+    }, 150);
   }
 
   function speakNext(code, voice, id) {
@@ -240,9 +250,18 @@
     var utterance = new SpeechSynthesisUtterance(next);
     utterance.lang = code;
     utterance.rate = 0.9;
+    utterance.volume = 1;
     if (voice) utterance.voice = voice;
     utterance.onend = function () { speakNext(code, voice, id); };
-    utterance.onerror = function () { state.speakingId = null; refreshListenButtons(); };
+    utterance.onerror = function (e) {
+      state.speakingId = null;
+      refreshListenButtons();
+      if (e && (e.error === 'language-unavailable' || e.error === 'voice-unavailable' || e.error === 'synthesis-failed')) {
+        showMessage(t('noVoiceOutput'));
+      } else if (e && e.error !== 'interrupted' && e.error !== 'canceled') {
+        showMessage(t('voiceBlocked'));
+      }
+    };
     window.speechSynthesis.speak(utterance);
   }
 
@@ -294,9 +313,20 @@
     state.recognition = rec;
   }
 
+  // Android only allows speech after a tap, so a silent utterance on the mic tap unlocks it
+  function unlockSpeech() {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      var u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+
   function toggleListening() {
     if (!state.recognition) return;
     stopSpeaking();
+    unlockSpeech();
     if (state.listening) {
       state.recognition.stop();
       return;
